@@ -1,0 +1,34 @@
+# Release validation | التحقق من الإصدار
+
+This release adds Arabic and English to the existing application. The language switcher persists its setting in browser storage, sets the HTML language and direction, and stays available during fullscreen presentation. Model identifiers, provenance filenames, hashes, addresses, and numeric readings retain their original values.
+
+يضيف الإصدار التعريب إلى التطبيق الحالي ويحفظ اختيار اللغة في المتصفح. يعمل التبديل أثناء العرض بملء الشاشة، ويحتفظ التطبيق بمعرّفات النماذج وأسماء الملفات والبصمات وعناوين الاتصال والقيم العددية الأصلية.
+
+## Font provenance
+
+The supplied ExtraBold OTF belongs to the HadiType family **The Year of The Camel**. The seven available original OTF styles report weights 100, 200, 300, 400, 500, 800 and 900. Local installation registers the original files at those weights. The public build uses an installed copy where available, with system Arabic as the fallback. The Ministry archive contains the seven fonts and gives no web redistribution terms. Public bundling requires permission covering public web embedding. [Ministry distribution](https://engage.moc.gov.sa/e/fonts/camel-year-fonts/?lang=ar) · [HadiType font licenses](https://www.haditypefoundry.com/page/font-licences)
+
+تسجّل المنصة ملفات OTF الأصلية بأوزانها الفعلية في المعاينة المحلية. يستخدم الإصدار العام الخط المثبّت لدى الزائر إن توفر، ثم يستخدم خط النظام العربي. يتطلب إرفاق ملفات الخط في الموقع العام إذنًا يغطي التضمين على الويب.
+
+## Evidence
+
+The full read-only integrity audit checked 16,670 records against the recorded SQLite digests and found 16,670 matches.
+
+أعاد التدقيق حساب بصمات السجلات الـ16,670 دون كتابة على الأرشيف، فطابقت جميعها البصمات المسجّلة.
+
+## Changed files by area
+
+- Localization catalog and browser preference in `web/frontend/src/lib/ar.json` and `locale.ts`.
+- Module, navigation, loading, error, and presentation strings in the research components and App Router entry points.
+- Logical spacing, direction, Arabic typography, and the language control in `web/frontend/src/app/globals.css`.
+- Original OTF support in `web/frontend/next.config.mjs`, `src/app/layout.tsx`, and `scripts/install-camel-fonts.mjs`.
+- Publication and documentation in `.github/workflows/deploy-pages.yml`, `.gitignore`, `.gitattributes`, `README.md`, and this report.
+
+The initial public commit also contains the existing frontend, read-only backend, SQLite schema, snapshot exporter and its source dependencies, and backend tests. The public evidence snapshot is the sole research-data artifact in the repository.
+
+## Local verification
+
+- Production static build, TypeScript, and ESLint passed.
+- Microsoft Edge and Playwright opened all 20 routes in Arabic and all 20 in English. Checks covered RTL sidebar and drawer, five viewport widths, translated metrics, filters and dialogs, language persistence, nested route reloads, and switching languages in fullscreen without losing the current slide.
+- The public-style static preview made zero API calls. The Git index audit excluded original datasets, payloads, SQLite databases, secrets, and font binaries.
+- All 46 backend regression tests passed.
