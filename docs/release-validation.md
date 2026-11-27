@@ -32,3 +32,12 @@ The initial public commit also contains the existing frontend, read-only backend
 - Microsoft Edge and Playwright opened all 20 routes in Arabic and all 20 in English. Checks covered RTL sidebar and drawer, five viewport widths, translated metrics, filters and dialogs, language persistence, nested route reloads, and switching languages in fullscreen without losing the current slide.
 - The public-style static preview made zero API calls. The Git index audit excluded original datasets, payloads, SQLite databases, secrets, and font binaries.
 - All 46 backend regression tests passed.
+- Both the local production server and the static preview loaded the original OTFs. The browser confirmed all seven font faces and the Arabic SHA-256 match for `EVT-000001` against FastAPI.
+
+## Published deployment
+
+- Application commit: `7226c61ef5a1749fa69ea1d51a920b5925dc6611` on `main`. [Commit](https://github.com/ish3-is/sam/commit/7226c61ef5a1749fa69ea1d51a920b5925dc6611)
+- GitHub Actions installed dependencies, linted, built the production site, uploaded the `github-pages` artifact, and deployed successfully. [Run 45999885766](https://github.com/ish3-is/sam/actions/runs/45999885766)
+- Direct requests returned HTTP 200 for the home page, the example nested incident route and the sanitized snapshot. Playwright repeated the 20 Arabic and 20 English route checks on the live site. It verified language persistence, page refreshes, RTL navigation, charts and dialogs, five display widths, and language switching in fullscreen. The test saw no browser errors, failed asset responses, localhost requests, or API requests. [Public workbench](https://ish3-is.github.io/sam/)
+
+نُشر الإصدار على GitHub Pages بنجاح. وشمل التحقق على الموقع العام المسارات العشرين بكلتا اللغتين، والمسارات الفرعية بعد إعادة التحميل، واتجاه الواجهة، والمخططات، والنوافذ الحوارية، وتبديل اللغة أثناء العرض بملء الشاشة.

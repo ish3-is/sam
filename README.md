@@ -2,7 +2,7 @@
 
 **A Forensic-Ready Deep Learning Framework for Attack Detection and Root-Cause Analysis in Cyber Systems**
 
-[العربية](#منصة-البحث-الجنائي-الرقمي) · [Deployment and bilingual validation](docs/release-validation.md)
+[Live workbench](https://ish3-is.github.io/sam/) · [العربية](#منصة-البحث-الجنائي-الرقمي) · [Deployment and bilingual validation](docs/release-validation.md)
 
 The workbench presents the completed six-model binary evaluation and the historical FINAL_REPAIRED forensic integration pilot. Use the overview to start the guided presentation or open the detection, evidence, incident, SHAP, model evaluation, dataset, and methodology workspaces.
 
@@ -69,7 +69,7 @@ To regenerate the public snapshot in a complete research workspace, install the 
 
 # منصة البحث الجنائي الرقمي
 
-[English instructions](#forensic-research-workbench)
+[الموقع المنشور](https://ish3-is.github.io/sam/) · [English instructions](#forensic-research-workbench)
 
 تعرض المنصة نتائج تقييم نماذج التصنيف الثنائية الستة وتجربة التكامل الجنائي السابقة `FINAL_REPAIRED`. اختر **عربي** أو **EN** من رأس الصفحة. يسري الاختيار على أقسام البحث والعرض بملء الشاشة ويُحفظ لهذا المتصفح.
 

@@ -31,6 +31,6 @@ The nine detection time bins reconcile to 511,804 TEST flows and match the pilot
 
 ## Deployment status
 
-GitHub Pages was tested with the local production export at its repository base path. Publishing on GitHub remains pending. The workspace lacks Git metadata and the referenced GitHub repository was empty when inspected. [Referenced GitHub repository](https://github.com/ish3-is/sam)
+For this validation pass, GitHub Pages was simulated with the local production export at its repository base path. The later bilingual release was published and checked on the public site. [Release validation](release-validation.md)
 
 Run the builds from `web/frontend` using the repository README. From the repository root, run `python -m pytest -q tests web/backend/tests` with the API dependencies, pytest, and httpx installed.
