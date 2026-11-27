@@ -206,18 +206,7 @@ dialog::backdrop { background: #040913bd; backdrop-filter: blur(4px); }
 .activity-chart button.group-start { background: #9b84d9; border-color: var(--violet); }
 .activity-chart button:hover, .activity-chart button[aria-pressed="true"] { background: #a8f4f6; border-color: #d4fbff; }
 .chart-axis { display: flex; justify-content: space-between; gap: 5px; padding-top: 6px; font-size: .76rem; color: var(--muted); }
-.presentation { background: radial-gradient(ellipse at 75% 17%, #172941, var(--background) 63%); min-height: 100dvh; }
-.presentation-frame { max-width: 1360px; margin: auto; display: grid; grid-template-rows: auto 1fr auto; min-height: 100dvh; padding: 25px clamp(18px, 5vw, 72px); gap: 22px; }
-.presentation-frame:fullscreen { overflow: auto; width: 100%; max-width: initial; background: var(--background); }
-.presentation-frame > header, .presentation-frame > footer { display: flex; align-items: center; justify-content: space-between; gap: 9px; flex-wrap: wrap; }
-.slide { display: grid; align-content: center; gap: 17px; min-height: 420px; padding: 15px 0; animation: arrive .25s ease-out; }
-.slide h1 { font-size: clamp(2.1rem, 5.5vw, 5.4rem); }
-.slide > p { color: #bbcee7; font-size: clamp(1rem, 2.3vw, 1.65rem); }
-.slide .paper-title { color: var(--text); }
-.slide .architecture { margin: 0; max-width: 800px; }
-.chapter-list { display: flex; gap: 6px; }
-.chapter-list [aria-current] { border-color: var(--cyan); color: var(--cyan); }
-@keyframes arrive { from { opacity: .6; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.presentation { min-height: 100dvh; }
 
 @media (max-width: 1130px) {
   :root { --rail-width: 215px; }

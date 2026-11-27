@@ -41,3 +41,9 @@ The initial public commit also contains the existing frontend, read-only backend
 - Direct requests returned HTTP 200 for the home page, the example nested incident route and the sanitized snapshot. Playwright repeated the 20 Arabic and 20 English route checks on the live site. It verified language persistence, page refreshes, RTL navigation, charts and dialogs, five display widths, and language switching in fullscreen. The test saw no browser errors, failed asset responses, localhost requests, or API requests. [Public workbench](https://ish3-is.github.io/sam/)
 
 نُشر الإصدار على GitHub Pages بنجاح. وشمل التحقق على الموقع العام المسارات العشرين بكلتا اللغتين، والمسارات الفرعية بعد إعادة التحميل، واتجاه الواجهة، والمخططات، والنوافذ الحوارية، وتبديل اللغة أثناء العرض بملء الشاشة.
+
+## Cinematic presentation
+
+The `/sam/presentation/` route now has nine bilingual scenes. The opening and detector flow use finite visual sequences. The model comparison uses TEST metrics from the three archived seeds, and the evidence workflow reveals an actual stored digest. The incident timeline shows archived per-minute counts and the public event sample. SI-RC hypotheses are labeled as rule-based. The SHAP plot shows signed model-logit contributions from the archived representative flows. The closing scene reports the historical 1D-CNN pilot with labels for the weak recall.
+
+Local validation covered all nine scenes in both languages at 1440, 1280, 768, 390 and 320 pixels. Playwright checked archived chart values and the digest, arrows and Space, Home and End, rapid jumps, autoplay and pause, language switching inside fullscreen, refresh, and reduced motion. The production static export and ESLint passed, and all 46 backend tests passed.

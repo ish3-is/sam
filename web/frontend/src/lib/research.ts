@@ -51,6 +51,7 @@ type Snapshot = {
     metadata: { explainer: string; background_samples: number; seed: number } };
   models: Run[]; dataset: Dataset; detection_trend: DetectionBucket[];
 };
+export type PresentationArchive = Pick<Snapshot, "detection" | "summary" | "models" | "evidence" | "incidents" | "activity" | "timelines" | "hypotheses" | "xai">;
 type Page<T> = { total: number; rows: T[] };
 export type Sort = "id" | "newest" | "confidence";
 export type Integrity = { status: "match" | "mismatch" | "unavailable"; digest?: string };
@@ -87,6 +88,7 @@ const required = <T,>(value: T | undefined) => {
 };
 
 export const research = {
+  presentation: (): Promise<PresentationArchive> => archive(),
   summary: () => read("summary", data => data.summary),
   detection: () => read("detection", data => data.detection),
   detectionTrend: () => archive().then(data => data.detection_trend),

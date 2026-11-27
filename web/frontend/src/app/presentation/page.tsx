@@ -1,5 +1,6 @@
-import { PresentationPage } from "@/components/research/overview";
+import { DefensePresentation } from "@/components/research/presentation";
+import "./presentation.css";
 
 export default function Page() {
-  return <PresentationPage />;
+  return <DefensePresentation />;
 }

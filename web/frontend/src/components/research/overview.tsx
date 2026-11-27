@@ -3,10 +3,9 @@
 import { useLocale } from "@/lib/locale";
 
 import { ResearchLink as Link } from "./link";
-import { LanguageSwitch } from "./shell";
-import { useEffect, useRef, useState } from "react";
-import { Activity, ArrowUpRight, Boxes, CircuitBoard, Database, Fingerprint, GitBranch, ListChecks, Maximize, Presentation, ScanLine, ShieldCheck } from "lucide-react";
-import { DEMO, research, useResearch, type Detection, type DetectionBucket, type Summary } from "@/lib/research";
+import { useState } from "react";
+import { Activity, ArrowUpRight, Boxes, CircuitBoard, Database, Fingerprint, GitBranch, ListChecks, Presentation, ScanLine, ShieldCheck } from "lucide-react";
+import { research, useResearch, type Detection, type DetectionBucket, type Summary } from "@/lib/research";
 import { BarList, Heading, MatrixGrid, Panel, Resource, Stat, decimal, metricRatio, number, percent } from "./shared";
 
 export const title = "A Forensic-Ready Deep Learning Framework for Attack Detection and Root-Cause Analysis in Cyber Systems";
@@ -175,57 +174,4 @@ export function About() {
         <li><a href="https://attack.mitre.org/techniques/T1498/">{t("MITRE ATT&CK · Network Denial of Service")}</a></li></ul></Panel>
     </div>
   </>;
-}
-
-const chapters = [
-  { name: "Research question", route: "/about", text: "How can a network intrusion detection result become traceable evidence for an investigation?" },
-  { name: "Architecture", route: "/methodology", text: "Follow the links from captured flows to detection, evidence preservation, incident correlation, and interpretation." },
-  { name: "Historical pilot", route: "/detection", text: "The seed-42 1D-CNN pilot combines high precision with low recall at the frozen 0.70 threshold." },
-  { name: "Forensic investigation", route: "/incidents", text: "Inspect the reconstructed events underlying each incident and the uncertainty attached to every SI-RC hypothesis." },
-  { name: "Model interpretation", route: "/explainability", text: "SHAP attributes a model logit to input features. The feature rankings help explain the detector’s behavior." },
-];
-
-export function PresentationPage() {
-  const { dir, t } = useLocale();
-  const [step, setStep] = useState(0);
-  const [fullscreenMessage, setFullscreenMessage] = useState("");
-  const frame = useRef<HTMLDivElement>(null);
-  const summary = useResearch("presentation-summary", research.summary);
-  const chapter = chapters[step];
-  useEffect(() => {
-    const handle = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLElement && event.target.closest("input, select, textarea, [contenteditable]")) return;
-      if (event.key === (dir === "rtl" ? "ArrowLeft" : "ArrowRight")) setStep(value => Math.min(value + 1, chapters.length - 1));
-      if (event.key === (dir === "rtl" ? "ArrowRight" : "ArrowLeft")) setStep(value => Math.max(value - 1, 0));
-    };
-    window.addEventListener("keydown", handle);
-    return () => window.removeEventListener("keydown", handle);
-  }, [dir]);
-  async function fullscreen() {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (frame.current?.requestFullscreen) await frame.current.requestFullscreen();
-      else setFullscreenMessage("Fullscreen is unavailable in this browser.");
-    } catch {
-      setFullscreenMessage("Fullscreen is unavailable in this browser.");
-    }
-  }
-  return <div ref={frame} className="presentation-frame">
-    <header><Link href="/" className="button">{t("Exit presentation")}</Link><span className="mode"><span />{DEMO ? t("Static demonstration") : t("Local API mode")}</span>
-      <div className="top-actions"><LanguageSwitch /><button type="button" className="button" onClick={fullscreen}><Maximize size={16} />{t("Toggle fullscreen")}</button></div></header>
-    {fullscreenMessage && <p className="notice" role="status">{t(fullscreenMessage)}</p>}
-    <section className="slide" aria-live="polite" key={chapter.name}>
-      <h1>{t(chapter.name)}</h1><p>{t(chapter.text)}</p>
-      {step === 0 && <p className="paper-title">{t(title)}</p>}
-      {step === 1 && <Architecture compact />}
-      {step === 2 && <Resource request={summary}>{data => <PilotStats summary={data} />}</Resource>}
-      {step === 3 && <Panel title={t("Evidence to hypothesis")}><p>{t("Frozen pilot · five incidents. One attack-supported cluster and four benign-only clusters.")}</p><p>{t("Observed capture fields → model prediction → incident grouping → provisional SI-RC.")}</p></Panel>}
-      {step === 4 && <Panel title={t("Explainability workflow")}><p>{t("Compare cohort-level feature ranks, then select a representative flow to inspect positive and negative logit contributions.")}</p></Panel>}
-      <Link href={chapter.route} className="text-link">{t("Open research module")}{" "}<ArrowUpRight className="directional" size={16} /></Link>
-    </section>
-    <footer><button className="button" disabled={step === 0} onClick={() => setStep(step - 1)}>{t("Previous")}</button>
-      <div className="chapter-list">{chapters.map((entry, index) => <button type="button" className="icon-button" key={entry.name}
-        aria-current={step === index ? "step" : undefined} aria-label={t(entry.name)} title={t(entry.name)} onClick={() => setStep(index)}>{index + 1}</button>)}</div>
-      <button className="button primary" disabled={step === chapters.length - 1} onClick={() => setStep(step + 1)}>{t("Next")}</button></footer>
-  </div>;
 }
